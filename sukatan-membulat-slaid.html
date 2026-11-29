@@ -819,6 +819,32 @@ slides.push({title:'Bukti viral: potong & susun pizza',steps:3,draw(t){
     ${say('Itulah formula luas bulatan penuh yang korang dah hafal sejak sekolah rendah &mdash; tapi sekarang korang nampak <b>kenapa</b> ia πr&sup2;.')}`,440);
 }});
 
+function pizzaCircle(cx,cy,r){
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e8b378" stroke="#8a5a2e" stroke-width="3"/>
+  <circle cx="${cx-r*0.3}" cy="${cy-r*0.2}" r="${r*0.09}" fill="#8a2e22"/>
+  <circle cx="${cx+r*0.25}" cy="${cy+r*0.1}" r="${r*0.09}" fill="#8a2e22"/>
+  <circle cx="${cx-r*0.05}" cy="${cy+r*0.35}" r="${r*0.09}" fill="#8a2e22"/>`;
+}
+function pizzaCompareDiagram(){
+  return `<svg viewBox="0 0 300 210" width="420" height="294">
+    ${pizzaCircle(85,105,42)}
+    <text x="85" y="168" font-size="15" text-anchor="middle" fill="${INK}">12 inci</text>
+    <text x="157" y="112" font-size="20" font-weight="700" text-anchor="middle" fill="${INK}">atau</text>
+    ${pizzaCircle(230,60,28)}
+    <text x="230" y="100" font-size="15" text-anchor="middle" fill="${INK}">8 inci</text>
+    ${pizzaCircle(230,150,28)}
+    <text x="230" y="190" font-size="15" text-anchor="middle" fill="${INK}">8 inci</text>
+  </svg>`;
+}
+slides.push({title:'Bonus: 12 inci vs dua 8 inci',steps:2,draw(t){
+  const log=[
+    {type:'ask',text:'Harga SAMA: SATU pizza 12 inci, ATAU DUA pizza 8 inci. Mana satu bagi lebih banyak pizza sebenarnya (luas lebih besar)? Teka dulu ikut gerak hati sebelum kira!'},
+    {type:'say',text:'Jejari 12 inci = 6 inci, jejari 8 inci = 4 inci:<br>'+tex('\\text{Satu 12-in} = \\pi(6)^2 = 36\\pi \\approx 113.1\\text{ in}^2')+'<br>'+tex('\\text{Dua 8-in} = 2\\times\\pi(4)^2 = 32\\pi \\approx 100.5\\text{ in}^2')+'<br><span class="eq" style="display:inline-block;color:'+ACC+'">36π &gt; 32π &mdash; SATU pizza 12 inci sebenarnya LEBIH BANYAK!</span>'}
+  ];
+  sideFrame(pizzaCompareDiagram(), `${stag(t+1,2,'Bonus: 12 inci vs dua 8 inci')}${logSteps(log,t)}
+  ${t===1?say('Nampak "dua lebih banyak dari satu" sebab fikir ikut DIAMETER (linear). Tapi luas berskala dengan <b>r&sup2;</b>, bukan dengan diameter secara terus &mdash; sebab tu naik sikit radius, luas melonjak jauh lebih banyak.'):''}`,440);
+}});
+
 slides.push({title:'Pembuktian rasmi: luas sektor dalam darjah (1/2)',steps:2,draw(t){
   const log=[
     {type:'ask',text:'Sama macam lengkok tadi &mdash; jom buktikan luas sektor secara rasmi dulu. Bulatan jejari j, sektor minor AOB, sudut &ang;AOB=θ (DALAM DARJAH dahulu). Apa nisbah luas sektor AOB berbanding LUAS BULATAN PENUH?'},
