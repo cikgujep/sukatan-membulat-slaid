@@ -805,10 +805,14 @@ slides.push({title:'Bukti viral: potong & susun pizza',steps:3,draw(t){
     return;
   }
   const row=rearrangedRow(48,r);
-  const pad=row.bulge+15, botMargin=26;
+  const pad=row.bulge+15, botMargin=26, leftMargin=34;
   const outline=`<rect x="0" y="0" width="${row.width}" height="${r}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>`;
-  const svg=`<svg viewBox="0 0 ${row.width+20} ${r+pad+botMargin}" width="420" height="${(r+pad+botMargin)*420/(row.width+20)}"><g transform="translate(10,${pad})">${row.svg}${outline}</g>
-    <text x="${row.width/2+10}" y="${r+pad+18}" font-size="14" text-anchor="middle" fill="${INK}">pangkal = πr (tepat)</text></svg>`;
+  const heightLabel=`<line x1="-12" y1="0" x2="-12" y2="${r}" stroke="${INK}" stroke-width="2"/>
+    <line x1="-17" y1="0" x2="-7" y2="0" stroke="${INK}" stroke-width="2"/>
+    <line x1="-17" y1="${r}" x2="-7" y2="${r}" stroke="${INK}" stroke-width="2"/>
+    <text x="-24" y="${r/2+5}" font-size="17" font-weight="700" text-anchor="middle" fill="${INK}">r</text>`;
+  const svg=`<svg viewBox="0 0 ${row.width+20+leftMargin} ${r+pad+botMargin}" width="420" height="${(r+pad+botMargin)*420/(row.width+20+leftMargin)}"><g transform="translate(${10+leftMargin},${pad})">${row.svg}${outline}${heightLabel}</g>
+    <text x="${row.width/2+10+leftMargin}" y="${r+pad+18}" font-size="14" text-anchor="middle" fill="${INK}">pangkal = πr (tepat)</text></svg>`;
   sideFrame(svg, `${stag(3,3,'Formula "ditemui" sendiri')}
     ${say('Luas segiempat tepat = pangkal &times; tinggi:')}
     ${eqn('\\text{Luas} = \\pi r \\times r = \\pi r^2')}
